@@ -118,9 +118,9 @@ Escribir `05-backup.sh` que:
 Iniciando backup de /ruta/origen...
 Directorio destino /ruta/destino creado.
 Copiando archivos .md...
-  ✓ teoria.md
-  ✓ ejercicios.md
-  ✓ recursos.md
+  - teoria.md
+  - ejercicios.md
+  - recursos.md
 Backup completado: 3 archivos, 45K en total.
 ```
 

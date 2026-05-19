@@ -1,0 +1,7 @@
+La primera línea del archivo de práctica.
+Esta es la segunda línea con algunas palabras.
+Tercera línea: tiene puntuación, paréntesis (y más cosas).
+Cuarta línea con     espacios   extras.
+Quinta línea.
+Sexta línea - la penúltima.
+Esta es la última línea del archivo.

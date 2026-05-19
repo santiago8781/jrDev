@@ -80,7 +80,7 @@ const apellido = null
    ```
    qa
    ^        → ir al inicio de la línea
-   cwnombre → no, usar: cwconst → Esc  (cambiar var por const)
+   cwconst  → Esc  (cambiar var por const)
    A = null → ir al final, agregar " = null" → Esc
    j        → bajar una línea
    q        → terminar macro

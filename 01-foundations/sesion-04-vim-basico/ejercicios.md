@@ -25,10 +25,10 @@ Completar al menos las lecciones 1, 2, y 3. Anotar en `respuestas.md`:
 Crear el archivo de práctica:
 
 ```bash
-curl -o practica.txt https://raw.githubusercontent.com/jrDev-mentorship/01-foundations/main/sesion-04-vim-basico/practica.txt
+curl -o practica.txt https://raw.githubusercontent.com/santiago8781/jrDev/main/01-foundations/sesion-04-vim-basico/practica.txt
 ```
 
-Si no tenés acceso al repo todavía, crear el archivo manualmente:
+O crearlo manualmente:
 
 ```bash
 cat > practica.txt << 'EOF'

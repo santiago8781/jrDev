@@ -274,6 +274,38 @@ set -o pipefail # error si cualquier parte de un pipe falla
 
 ---
 
+## trap — cleanup al salir
+
+Con `set -e`, el script puede terminar abruptamente en cualquier punto. `trap` permite ejecutar código de limpieza cuando el script termina, sea por error, por señal, o normalmente.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+# Definir función de cleanup
+cleanup() {
+    echo "Limpiando archivos temporales..."
+    rm -f /tmp/mi-script-temp-*
+}
+
+# Registrar el cleanup para que corra al salir (EXIT cubre éxito, error, y señales)
+trap cleanup EXIT
+
+# El resto del script
+TEMPFILE=$(mktemp /tmp/mi-script-temp-XXXX)
+echo "datos" > "$TEMPFILE"
+# Si algo falla aquí, cleanup() corre igual
+```
+
+`trap cleanup EXIT` garantiza que el cleanup corre sin importar cómo termine el script. Sin esto, un script que falla a mitad puede dejar archivos temporales, locks, o procesos huérfanos.
+
+Señales útiles con `trap`:
+- `EXIT` — cualquier salida (error, éxito, Ctrl+C)
+- `ERR` — solo cuando un comando falla (complementa `set -e`)
+- `INT` — Ctrl+C
+
+---
+
 ## cron — tareas programadas
 
 ```bash

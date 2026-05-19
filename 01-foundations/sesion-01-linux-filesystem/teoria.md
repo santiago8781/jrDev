@@ -102,9 +102,49 @@ ls -la                     # listar con detalles y archivos ocultos
 cd /etc                    # ir a /etc
 cd ~                       # ir al home del usuario
 cd -                       # volver al directorio anterior
-find /etc -name "*.conf"   # buscar archivos .conf en /etc
-find . -type f -size +1M   # archivos mayores a 1MB en el directorio actual
 ```
+
+---
+
+## find — buscar archivos
+
+`find` recorre el árbol de directorios y filtra por criterios. Es una herramienta fundamental para moverse en servidores.
+
+```bash
+find /etc -name "*.conf"           # archivos .conf en /etc
+find . -type f -size +1M           # archivos mayores a 1MB en el directorio actual
+find /var/log -mtime -1 -type f    # archivos modificados en las últimas 24 horas
+find /bin -type l                  # solo symlinks en /bin
+find /etc -name "*.conf" | wc -l   # contar archivos .conf
+```
+
+Flags más útiles:
+- `-name` — por nombre (acepta wildcards: `*.log`)
+- `-type f` — solo archivos regulares / `-type d` — solo directorios / `-type l` — solo symlinks
+- `-size +1M` — mayor a 1MB (`k` para kilobytes, `G` para gigabytes)
+- `-mtime -1` — modificado hace menos de 1 día (`-mtime +7` = hace más de 7 días)
+
+---
+
+## grep — buscar dentro de archivos
+
+`grep` busca patrones de texto dentro de archivos o en el output de otros comandos.
+
+```bash
+grep "error" /var/log/syslog               # buscar "error" en un archivo
+grep -r "puerto" /etc/                     # buscar recursivamente en un directorio
+grep -i "Error" /var/log/syslog            # ignorar mayúsculas/minúsculas
+grep -n "localhost" /etc/hosts             # mostrar número de línea
+grep -v "^#" /etc/hosts                    # excluir líneas que empiezan con #
+grep -c "failed" /var/log/auth.log         # contar coincidencias
+
+# Combinado con pipes
+ps aux | grep python                       # filtrar procesos de python
+cat /etc/passwd | grep "/bin/bash"         # usuarios con bash como shell
+find /etc -name "*.conf" | grep nginx      # archivos .conf que tengan nginx en el nombre
+```
+
+`grep -v "^#"` es especialmente útil para ver archivos de configuración sin los comentarios.
 
 ---
 
