@@ -1,5 +1,5 @@
 # Ejercicios — Sesión 01: Linux Filesystem
-# fecha 19-mayo-26
+#  19-mayo-26
 
 Completar todos los ejercicios en tu terminal. Para cada uno, guardar el comando usado y el output relevante en un archivo `respuestas.md` dentro de esta carpeta. Ese archivo es lo que va en el PR.
 
